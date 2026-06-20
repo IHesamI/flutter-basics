@@ -71,7 +71,7 @@ class DashboardScreen extends StatelessWidget {
      */
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Dashboard'),
+        title: const Text('Dashboard'),
         centerTitle: true,
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
       ),
@@ -125,7 +125,7 @@ class WelcomeHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Hello, Developer!',
+          'Hello!',
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         const Text(
