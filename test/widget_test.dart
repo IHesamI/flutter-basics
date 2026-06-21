@@ -1,24 +1,26 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:personal_dashboard/main.dart';
+import 'package:personal_dashboard/app/routes/app_pages.dart';
+import 'package:get/get.dart';
+import 'package:personal_dashboard/app/core/theme/app_theme.dart';
 
 void main() {
-  testWidgets('Dashboard basic smoke test', (WidgetTester tester) async {
+  testWidgets('HomeView smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const PersonalDashboardApp());
+    await tester.pumpWidget(
+      GetMaterialApp(
+        initialRoute: AppPages.INITIAL,
+        getPages: AppPages.routes,
+        theme: AppTheme.lightTheme,
+      ),
+    );
 
     // Verify that our welcome message is present
     expect(find.text('Hello, Developer!'), findsOneWidget);
 
-    // Verify that our goal progress starts at 0 / 10.
-    expect(find.text('0 / 10'), findsOneWidget);
+    // Verify that balance is displayed
+    expect(find.text('\$12,750.00'), findsOneWidget);
 
-    // Tap the 'Complete a Task' button and trigger a frame.
-    await tester.tap(find.byType(ElevatedButton));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('1 / 10'), findsOneWidget);
+    // Verify transaction section
+    expect(find.text('Recent Transactions'), findsOneWidget);
   });
 }
